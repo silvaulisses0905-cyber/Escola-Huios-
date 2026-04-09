@@ -1,0 +1,89 @@
+import streamlit as st
+import pandas as pd
+
+st.title("Escola de Ministério - Gestão")
+
+menu = st.sidebar.selectbox("Menu", ["Inscrição", "Frequência", "Dashboard"])
+
+if menu == "Inscrição":
+    st.header("Cadastro de Aluno")
+    nome = st.text_input("Nome do Aluno")
+    if st.button("Salvar"):
+        st.success(f"Aluno {nome} cadastrado!")
+
+elif menu == "Frequência":
+    st.header("Chamada do Dia")
+    st.date_input("Data da Aula")
+    st.checkbox("João Silva presente")
+
+elif menu == "Dashboard":
+    st.header("Visão Geral")
+    st.write("Aqui aparecerão os gráficos de aprovação.")
+import streamlit as st
+import pandas as pd
+import os # Biblioteca para verificar se o arquivo existe
+
+# --- CONFIGURAÇÃO DA PÁGINA ---
+st.set_page_config(page_title="Escola Huios", layout="wide", page_icon="🏫")
+
+# --- CABEÇALHO COM LOGO E NOME ---
+col1, col2 = st.columns([1, 5]) # Cria duas colunas: uma estreita (logo) e uma larga (nome)
+
+with col1:
+    # Verifica se o arquivo 'logo.png' existe na pasta
+    if os.path.exists("logo.png"):
+        st.image("logo.png", width=100) # Mostra o logo com 100px de largura
+    else:
+        st.warning("⚠️ Adicione 'logo.png' na pasta do projeto.")
+
+with col2:
+    st.title("Escola Huios - Gestão")
+    st.markdown("### Centro de Treinamento e Ministério")
+
+st.divider() # Linha divisória
+
+# --- MENU LATERAL ---
+# Usei 'radio' para ficar mais fácil de clicar
+st.sidebar.title("Menu Principal")
+menu = st.sidebar.radio("Selecione uma Opção", ["Dashboard Geral", "Inscrição de Alunos", "Frequência e Aulas", "Materiais", "Pagamentos"])
+
+# --- MÓDULOS ---
+
+if menu == "Dashboard Geral":
+    st.header("📊 Desempenho e Visão Geral")
+    st.write("Bem-vindo à gestão da Escola Huios.")
+    # Exemplo de cards de métricas
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Alunos Inscritos", "25", "+2 nesta semana")
+    col2.metric("Média de Frequência", "88%", "Estável")
+    col3.metric("Aprovação Atual", "92%", "-1% (1 aluno abaixo)")
+
+elif menu == "Inscrição de Alunos":
+    st.header("📝 Nova Inscrição")
+    with st.form("form_aluno"):
+        nome = st.text_input("Nome Completo")
+        email = st.text_input("E-mail")
+        whatsapp = st.text_input("WhatsApp")
+        submit = st.form_submit_button("Finalizar Cadastro")
+        
+        if submit:
+            st.success(f"Aluno {nome} cadastrado com sucesso!")
+            # O próximo passo técnico seria salvar esses dados em um arquivo CSV
+
+elif menu == "Frequência e Aulas":
+    st.header("📅 Chamada da Aula")
+    st.date_input("Data da Aula", value=None)
+    st.write("Marque a presença dos alunos (0 presentes / 25 totais):")
+    st.checkbox("João Silva presentes")
+    st.checkbox("Maria Oliveira presente")
+    st.button("Salvar Frequência")
+
+elif menu == "Materiais":
+    st.header("📚 Materiais e Apostilas")
+    st.write("Upload de arquivos para os alunos (PDF, Docs):")
+    st.file_uploader("Selecione o arquivo")
+
+elif menu == "Pagamentos":
+    st.header("💳 Controle de Mensalidades")
+    st.write("Lista de pagamentos pendentes e confirmados.")
+    st.write("⚠️ Funcionalidade em desenvolvimento.")
